@@ -1,0 +1,53 @@
+# PostgreSQL Extension Build Artifacts
+extension/*.o
+extension/*.so
+extension/*.bc
+extension/*.dll
+extension/*.dylib
+extension/*.a
+
+# PostgreSQL Regression Test Output
+extension/regression.diffs
+extension/regression.out
+extension/results/
+extension/tmp_pg/
+
+# Build and Install Files
+extension/*.sql.in
+extension/*.control.in
+
+# Log Files
+extension/*.log
+extension/logfile
+
+# Editor and IDE Files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-*
+.DS_Store
+
+# Documentation Build
+docs/_build/
+docs/.doctrees/
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Backup Files
+*.bak
+*.backup
+*~

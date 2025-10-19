@@ -1,0 +1,27 @@
+@startuml pgprompt_flow
+actor User
+participant "psql /\\llm" as Psql
+participant "Backend Process\n(pgprompt.c)" as Backend
+participant "Request Queue\n(unlogged table)" as Queue
+participant "Background Worker" as Worker
+participant "Elixir HTTP API" as Service
+participant "GeminiEx Adapter" as Gemini
+
+User -> Psql : \llm "prompt" [options]
+Psql -> Backend : call pgprompt_exec_metacommand()
+Backend -> Backend : build context snapshot\nvalidate GUCs
+Backend -> Queue : INSERT request row
+Backend -> Queue : WAIT FOR result (poll)
+Queue -> Worker : SELECT ... FOR UPDATE SKIP LOCKED
+Worker -> Queue : mark request in-progress
+Worker -> Service : POST /api/llm {prompt, context}
+Service -> Gemini : GeminiEx.generate()
+Gemini --> Service : {sql, diagnostics}
+Service --> Worker : HTTP 200 {status, sql, error}
+Worker -> Worker : validate SQL\nsanitize output
+Worker -> Queue : UPDATE result row
+Queue --> Backend : row visible with status
+Backend -> Backend : execute SQL (if allowed)
+Backend --> Psql : display results or error
+Psql --> User : rendered table / message
+@enduml

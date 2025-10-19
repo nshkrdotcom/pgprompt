@@ -1,0 +1,5 @@
+comment = 'pgprompt - natural language prompts to SQL'
+default_version = '0.1.0'
+module_pathname = '$libdir/pgprompt'
+relocatable = false
+schema = pgprompt
